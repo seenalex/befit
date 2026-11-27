@@ -1,0 +1,40 @@
+@model IEnumerable<Exercise>
+
+@{
+    ViewData["Title"] = "Moje ćwiczenia";
+}
+
+<h1>Moje ćwiczenia</h1>
+
+<p><a asp-action="Create" class="btn btn-primary">Dodaj ćwiczenie</a></p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.TrainingSession)</th>
+            <th>@Html.DisplayNameFor(m => m.ExerciseType)</th>
+            <th>@Html.DisplayNameFor(m => m.Weight)</th>
+            <th>@Html.DisplayNameFor(m => m.Sets)</th>
+            <th>@Html.DisplayNameFor(m => m.Reps)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TrainingSession?.Start.ToString("g")</td>
+                <td>@item.ExerciseType?.Name</td>
+                <td>@item.Weight</td>
+                <td>@item.Sets</td>
+                <td>@item.Reps</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-secondary">Edytuj</a>
+                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('Czy na pewno usunąć?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Usuń</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

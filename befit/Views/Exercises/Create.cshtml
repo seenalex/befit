@@ -1,0 +1,15 @@
+@model Exercise
+
+@{
+    ViewData["Title"] = "Dodaj ćwiczenie";
+}
+
+<h1>Dodaj ćwiczenie</h1>
+
+<form asp-action="Create" class="col-md-4">
+    <partial name="_Form" />
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
